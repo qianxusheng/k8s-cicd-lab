@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app1-backend-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app1-backend-pod
+  template:
+    metadata:
+      labels:
+        app: app1-backend-pod
+    spec:
+      containers:
+        - name: spring-boot
+          image: app1-backend:v1
+          ports:
+            - containerPort: 8080

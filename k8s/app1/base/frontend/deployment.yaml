@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app1-frontend-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app1-frontend-pod
+  template:
+    metadata:
+      labels:
+        app: app1-frontend-pod
+    spec:
+      containers:
+        - name: react
+          image: app1-frontend:v1
+          ports:
+            - containerPort: 80
