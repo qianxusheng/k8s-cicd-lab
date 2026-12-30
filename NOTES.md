@@ -95,6 +95,24 @@ To L4 these are all one connection. To L7 they are three different requests.
 | Backend → backend | L4 (Service) | The target is already known, so just pick a Pod |
 | Backend → database | L4 | Not HTTP |
 
+### Gateway vs. nginx
+
+One frontend and one backend: nginx is enough.
+
+```text
+/     → frontend
+/api  → backend
+```
+
+Microservices: use a Gateway.
+
+```text
+/api/orders    → order service
+/api/users     → user service
+/api/payments  → payment service
+/              → frontend
+```
+
 ---
 
 ## Docker
