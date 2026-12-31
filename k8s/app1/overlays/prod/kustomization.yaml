@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: prod
+resources:
+- ../../base
+- httproute.yaml
+images:
+- name: ghcr.io/qianxusheng/app1-backend
+  newTag: 8d30762e2340079d4d774cd95f15d74a177a8bf5
+- name: ghcr.io/qianxusheng/app1-frontend
+  newTag: 8d30762e2340079d4d774cd95f15d74a177a8bf5
