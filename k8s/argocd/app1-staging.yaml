@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: app1-staging
+  namespace: argocd
+spec:
+  project: default
+  # What to watch
+  source:
+    repoURL: https://github.com/qianxusheng/k8s-cicd-lab.git
+    targetRevision: staging
+    path: k8s/app1/overlays/staging # watch yaml files
+  # Where to deploy: the cluster Argo CD runs in
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: staging
+  syncPolicy:
+    automated:
+      prune: true # delete from the cluster what was deleted from Git
+      selfHeal: true # undo manual changes made in the cluster
