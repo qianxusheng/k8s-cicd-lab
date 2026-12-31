@@ -4,3 +4,9 @@ namespace: dev
 resources:
   - ../../base
   - httproute.yaml
+# CI updates newTag to the commit SHA on every push to main
+images:
+  - name: ghcr.io/qianxusheng/app1-backend
+    newTag: latest
+  - name: ghcr.io/qianxusheng/app1-frontend
+    newTag: latest
