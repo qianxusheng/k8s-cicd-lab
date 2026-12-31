@@ -12,8 +12,10 @@ spec:
       labels:
         app: app1-frontend-pod
     spec:
+      imagePullSecrets:
+        - name: ghcr-secret
       containers:
         - name: react
-          image: app1-frontend:v1
+          image: ghcr.io/qianxusheng/app1-frontend:latest
           ports:
             - containerPort: 80

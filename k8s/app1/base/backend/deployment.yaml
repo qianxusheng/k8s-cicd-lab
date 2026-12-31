@@ -12,8 +12,10 @@ spec:
       labels:
         app: app1-backend-pod
     spec:
+      imagePullSecrets:
+        - name: ghcr-secret
       containers:
         - name: spring-boot
-          image: app1-backend:v1
+          image: ghcr.io/qianxusheng/app1-backend:latest
           ports:
             - containerPort: 8080
