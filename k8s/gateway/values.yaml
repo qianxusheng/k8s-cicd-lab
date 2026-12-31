@@ -1,0 +1,15 @@
+# put the gateway into k8s cluster
+providers:
+  kubernetesGateway:
+    enabled: true
+gateway:
+  listeners:
+    web:
+      namespacePolicy:
+        from: All
+service:
+  spec:
+    type: NodePort
+ports:
+  web:
+    nodePort: 30080
