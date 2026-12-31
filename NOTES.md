@@ -279,3 +279,25 @@ echo "hi from nginx" > test.txt
 Opening `http://localhost:3000/test.txt` shows `hi from nginx`.
 
 **Takeaway:** nginx works like a file system over HTTP. The URL path is the file path.
+
+---
+
+## CI/CD
+
+```text
+push code → CI: test → build → push image to GHCR → commit the new tag to Git
+                                                              ↑
+                                  Argo CD (in the cluster) watches Git → deploys
+```
+
+- **CI:** check that the code works and build the image. Runs on GitHub's machine.
+- **CD:** get the new image running in the cluster. Done by Argo CD.
+
+### Image registry
+
+A registry stores images. An image built in CI disappears with the CI machine, so it must be pushed to a registry before the cluster can use it.
+
+| | Docker Hub | GHCR (GitHub Container Registry) |
+|---|---|---|
+| Image name | `user/app1-backend` | `ghcr.io/user/app1-backend` |
+| Login from GitHub Actions | A token I create and store | The built-in `GITHUB_TOKEN` |
