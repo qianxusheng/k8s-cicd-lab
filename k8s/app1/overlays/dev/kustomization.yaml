@@ -7,6 +7,6 @@ resources:
 # CI updates newTag to the commit SHA on every push to main
 images:
 - name: ghcr.io/qianxusheng/app1-backend
-  newTag: 8d30762e2340079d4d774cd95f15d74a177a8bf5
+  newTag: b18ff78679abf0c1b60e875b6bbc3b158dbd2b7c
 - name: ghcr.io/qianxusheng/app1-frontend
-  newTag: 8d30762e2340079d4d774cd95f15d74a177a8bf5
+  newTag: b18ff78679abf0c1b60e875b6bbc3b158dbd2b7c

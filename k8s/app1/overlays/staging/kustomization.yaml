@@ -6,6 +6,6 @@ resources:
 - httproute.yaml
 images:
 - name: ghcr.io/qianxusheng/app1-backend
-  newTag: 8d30762e2340079d4d774cd95f15d74a177a8bf5
+  newTag: d5856c57384d079b8501496d90c7710dd7c56911
 - name: ghcr.io/qianxusheng/app1-frontend
-  newTag: 8d30762e2340079d4d774cd95f15d74a177a8bf5
+  newTag: d5856c57384d079b8501496d90c7710dd7c56911

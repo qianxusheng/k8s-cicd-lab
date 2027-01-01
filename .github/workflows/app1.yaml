@@ -73,6 +73,7 @@ jobs:
   # Write the new tag to Git. Argo CD sees the change and deploys it
   update-tag:
     needs: build
+    # skipped on PR, runs only after PR get merged
     if: contains(fromJSON('["dev", "staging", "main"]'), github.ref_name)
     runs-on: ubuntu-latest
     permissions:
@@ -84,6 +85,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.ref_name }}
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
       - name: Set the image tags
         working-directory: k8s/app1/overlays/${{ env.ENVIRONMENT }}
         run: |
