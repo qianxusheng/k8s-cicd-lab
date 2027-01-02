@@ -301,3 +301,20 @@ A registry stores images. An image built in CI disappears with the CI machine, s
 |---|---|---|
 | Image name | `user/app1-backend` | `ghcr.io/user/app1-backend` |
 | Login from GitHub Actions | A token I create and store | The built-in `GITHUB_TOKEN` |
+
+### What is Argo CD?
+
+Argo CD is a **program running in the cluster** (a few normal Pods). It keeps the cluster the same as the YAML in Git. This way of working is called **GitOps**.
+
+It repeats one loop, about every 3 minutes:
+
+```text
+read the YAML in Git → compare it with the cluster → different? → apply the YAML
+```
+
+An `Application` tells it what to compare:
+
+| Field | Meaning | Mine |
+|---|---|---|
+| `repoURL`, `targetRevision`, `path` | Which repo, branch and folder to read | this repo, `main`, `k8s/app1/overlays/prod` |
+| `destination` | Where to deploy | the `prod` namespace |
