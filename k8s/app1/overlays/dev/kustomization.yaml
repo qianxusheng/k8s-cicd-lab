@@ -10,3 +10,8 @@ images:
   newTag: b18ff78679abf0c1b60e875b6bbc3b158dbd2b7c
 - name: ghcr.io/qianxusheng/app1-frontend
   newTag: b18ff78679abf0c1b60e875b6bbc3b158dbd2b7c
+replicas:
+  - name: app1-backend-deploy
+    count: 0
+  - name: app1-frontend-deploy
+    count: 0
