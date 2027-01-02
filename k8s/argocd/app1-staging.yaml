@@ -8,7 +8,7 @@ spec:
   # What to watch
   source:
     repoURL: https://github.com/qianxusheng/k8s-cicd-lab.git
-    targetRevision: staging
+    targetRevision: main
     path: k8s/app1/overlays/staging # watch yaml files
   # Where to deploy: the cluster Argo CD runs in
   destination:
